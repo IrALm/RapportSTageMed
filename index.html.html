@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rapport de Stage de Chirurgie - ANSIMA LWABOSHI MARANATHA</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', 'Times New Roman', serif;
+            line-height: 1.8;
+            color: #333;
+            background-color: #f5f5f5;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 60px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        }
+
+        /* Page de garde */
+        .cover-page {
+            text-align: center;
+            padding: 100px 0;
+            page-break-after: always;
+        }
+
+        .cover-page h1 {
+            font-size: 2.5em;
+            color: #1a5490;
+            margin-bottom: 40px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .cover-page .subtitle {
+            font-size: 1.3em;
+            color: #555;
+            margin: 20px 0;
+        }
+
+        .cover-page .author {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #1a5490;
+            margin: 40px 0;
+        }
+
+        .cover-page .institution {
+            font-size: 1.1em;
+            color: #666;
+            margin: 15px 0;
+        }
+
+        /* Table des matières */
+        .toc {
+            page-break-after: always;
+            margin: 40px 0;
+        }
+
+        .toc h2 {
+            font-size: 2em;
+            color: #1a5490;
+            text-align: center;
+            margin-bottom: 40px;
+            border-bottom: 3px solid #1a5490;
+            padding-bottom: 15px;
+        }
+
+        .toc ol {
+            list-style: none;
+            counter-reset: item;
+        }
+
+        .toc ol li {
+            counter-increment: item;
+            margin: 12px 0;
+            padding-left: 30px;
+            position: relative;
+        }
+
+        .toc ol li::before {
+            content: counter(item) ". ";
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+            color: #1a5490;
+        }
+
+        .toc ol ol {
+            margin-left: 30px;
+        }
+
+        .toc ol ol li::before {
+            content: counter(item, decimal) "." counter(item, decimal) " ";
+        }
+
+        .toc a {
+            color: #333;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .toc a:hover {
+            color: #1a5490;
+            text-decoration: underline;
+        }
+
+        /* Titres */
+        h1 {
+            font-size: 2.2em;
+            color: #1a5490;
+            margin: 50px 0 30px 0;
+            padding-bottom: 15px;
+            border-bottom: 3px solid #1a5490;
+            page-break-before: always;
+        }
+
+        h2 {
+            font-size: 1.7em;
+            color: #2c5f8d;
+            margin: 40px 0 20px 0;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #e0e0e0;
+        }
+
+        h3 {
+            font-size: 1.3em;
+            color: #3a6fa0;
+            margin: 30px 0 15px 0;
+        }
+
+        h4 {
+            font-size: 1.1em;
+            color: #4a7fb0;
+            margin: 20px 0 10px 0;
+            font-style: italic;
+        }
+
+        /* Paragraphes */
+        p {
+            margin: 15px 0;
+            text-align: justify;
+        }
+
+        /* Listes */
+        ul, ol {
+            margin: 15px 0 15px 40px;
+        }
+
+        li {
+            margin: 8px 0;
+        }
+
+        /* Mise en évidence */
+        strong {
+            color: #1a5490;
+            font-weight: bold;
+        }
+
+        /* Tableaux */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 25px 0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        table th {
+            background-color: #1a5490;
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-weight: bold;
+        }
+
+        table td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        table tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+
+        table tr:hover {
+            background-color: #f0f0f0;
+        }
+
+        /* Séparateurs */
+        hr {
+            border: none;
+            border-top: 2px solid #e0e0e0;
+            margin: 40px 0;
+        }
+
+        /* Images */
+        .figure {
+            margin: 40px 0;
+            text-align: center;
+            page-break-inside: avoid;
+        }
+
+        .figure img {
+            max-width: 100%;
+            height: auto;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        .figure figcaption {
+            margin-top: 15px;
+            font-style: italic;
+            color: #666;
+            font-size: 0.95em;
+        }
+
+        /* Sections spéciales */
+        .section-break {
+            page-break-after: always;
+        }
+
+        /* Impression */
+        @media print {
+            body {
+                background-color: white;
+                padding: 0;
+            }
+
+            .container {
+                box-shadow: none;
+                padding: 40px;
+            }
+
+            h1 {
+                page-break-before: always;
+            }
+
+            .figure {
+                page-break-inside: avoid;
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                padding: 30px 20px;
+            }
+
+            h1 {
+                font-size: 1.8em;
+            }
+
+            h2 {
+                font-size: 1.4em;
+            }
+
+            .cover-page h1 {
+                font-size: 2em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- TABLE DES MATIÈRES -->
+        <div class="toc">
+            <h2>Table des Matières</h2>
+            <ol>
+                <li><a href="#introduction">Introduction</a></li>
+                <li><a href="#remerciements">Remerciements</a></li>
+                <li><a href="#presentation">Présentation et situation géographique</a></li>
+                <li><a href="#mission">Mission</a></li>
+                <li><a href="#limites">Limites naturelles et géographiques</a></li>
+                <li><a href="#horaire">Horaire de travail</a></li>
+                <li><a href="#organisation">Organisation structurelle</a>
+                    <ol>
+                        <li><a href="#org-direction">Organisation</a></li>
+                        <li><a href="#services">Services organisés</a></li>
+                    </ol>
+                </li>
+                <li><a href="#objectifs">Analyse des objectifs</a></li>
+                <li><a href="#cas-clinique">Cas clinique de chirurgie</a>
+                    <ol>
+                        <li><a href="#patient">Présentation du patient</a></li>
+                        <li><a href="#histoire">Histoire de la maladie</a></li>
+                        <li><a href="#antecedents">Antécédents</a></li>
+                        <li><a href="#examen">Examen physique</a></li>
+                        <li><a href="#diagnostic">Conclusion diagnostique</a></li>
+                        <li><a href="#prise-en-charge">Prise en charge</a></li>
+                    </ol>
+                </li>
+                <li><a href="#conclusion">Conclusion</a></li>
+                <li><a href="#annexes">Annexes</a>
+                    <ol>
+                        <li><a href="#organigramme">Organigramme de l'Hôpital</a></li>
+                        <li><a href="#circuit">Circuit du malade</a></li>
+                    </ol>
+                </li>
+            </ol>
+        </div>
+
+        <!-- INTRODUCTION -->
+        <h1 id="introduction">Introduction</h1>
+        <p>L'Hôpital Général de FSKI Walungu est un complexe médico-chirurgical qui existe depuis 1948. C'est un hôpital géré par le Fonds Social du Kivu (FSKI).</p>
+        
+        <p>Dès sa création en 1931, la fondation FSKI se donna comme tâche principale la lutte contre les grandes maladies endémo-épidémiologiques. Ces maladies étaient la cause de nombreux décès parmi la population. Graduellement, l'action médicale du FSKI s'est trouvée dans l'obligation d'offrir à la population une thérapeutique individuelle tout en renforçant la prophylaxie de masse, sans pour autant négliger cette dernière.</p>
+        
+        <p>Ainsi, en 1948, l'activité médicale se complète par la création à Walungu de l'Hôpital Reine Élisabeth, vaste complexe médico-chirurgical d'une capacité de 200 lits, doté d'un équipement perfectionné.</p>
+        
+        <p>Rapidement, l'hôpital devient le centre d'une véritable action médicale dont le rayonnement s'étend sur toute la zone de santé de Walungu.</p>
+        
+        <p>Ma motivation d'effectuer mon stage de chirurgie de Master 2 en Médecine au bloc opératoire de l'Hôpital Général FSKI Walungu n'est pas le fruit du hasard. Elle répond à une motivation profonde : confronter mes acquis théoriques à la réalité exigeante de la chirurgie, dans toute sa rigueur technique, sa précision gestuelle et son exigence de justesse.</p>
+        
+        <p>Mon désir premier était de plonger au cœur de la coordination exemplaire et de la rigueur absolue qui régissent le bloc opératoire, et d'observer la prise de décision rapide et éclairée face à des pathologies aiguës. Réputé pour son activité intense et son dynamisme, l'Hôpital Général FSKI Walungu représentait pour moi le lieu idéal pour franchir le cap entre l'enseignement théorique et la pratique réelle.</p>
+        
+        <p>Les premiers jours ont été marqués par une appréhension bien compréhensible. L'intensité émotionnelle du bloc, la pression temporelle et la nécessité d'assimiler rapidement des gestes précis ont initialement constitué de véritables défis. Pourtant, une fois ces obstacles surmontés, cette immersion s'est révélée immensément enrichissante.</p>
+        
+        <p>Ce stage a dépassé de très loin la simple validation de connaissances théoriques : il a été une véritable révélation, une confirmation profonde et définitive de mon engagement total envers la médecine et, plus particulièrement, envers la chirurgie.</p>
+
+        <!-- REMERCIEMENTS -->
+        <h1 id="remerciements">Remerciements</h1>
+        <p>Pour commencer, je tiens à remercier Dieu pour ses faveurs dans ma vie et, dans ce cas précis, pour la réalisation de mon stage de chirurgie ainsi que pour la rédaction de ce rapport.</p>
+        
+        <p>Ensuite, je remercie mes chers parents pour leur soutien inconditionnel sur tous les plans.</p>
+        
+        <p>Je tiens aussi à adresser ma profonde reconnaissance au corps médical de l'Hôpital Général FSKI Walungu, plus particulièrement au médecin chef de zone, <strong>Rudahaba Georges</strong>, au médecin directeur <strong>Dr Amini Ntanama Rodrigue</strong>, ainsi qu'à mon encadreur <strong>Dr Akili Zirimwangabo Jules</strong>, pour son accompagnement, ses orientations et ses conseils tout au long de mon stage.</p>
+        
+        <p>Mes remerciements vont également à l'ensemble du personnel soignant de l'Hôpital Général FSKI Walungu — médecins, infirmiers, techniciens de laboratoire — ainsi qu'à tous ceux qui ont participé, de près ou de loin, à la réussite de cette épreuve.</p>
+        
+        <p>Je tiens enfin à remercier tous mes enseignants et encadreurs de la Faculté de Médecine de l'Université Catholique de Bukavu (UCB).</p>
+
+        <!-- PRÉSENTATION -->
+        <h1 id="presentation">Présentation et situation géographique</h1>
+        <p>L'Hôpital Général de Référence FSKI Walungu est un hôpital paraétatique situé dans la localité de Cahi, groupement de Walungu, collectivité-chefferie de Ngweshe, territoire de Walungu, à 45 km au sud-ouest de la ville de Bukavu.</p>
+        
+        <p>Il a une capacité d'accueil de 300 lits, dont 150 lits actuellement montés. La population desservie est estimée à 328 169 habitants répartis sur une superficie de 800 km², soit une densité moyenne de 440 habitants par km², et caractérisée par une pauvreté extrême.</p>
+        
+        <p>Selon l'enquête socio-économique organisée par l'ONG internationale <strong>MALTESER</strong> dans la zone de santé de Walungu en 2004, le revenu moyen par personne et par jour est de 0,15 dollar américain. Ainsi, le revenu mensuel moyen par ménage est de 20 dollars américains pour toutes les charges, alors qu'on compte une moyenne de huit personnes par ménage. Cela témoigne du fait que la population vit en dessous du seuil de pauvreté fixé à 1 dollar américain par jour et par personne par la Banque mondiale.</p>
+
+        <!-- MISSION -->
+        <h1 id="mission">Mission</h1>
+        <p>L'hôpital occupe une place importante dans le système de soins et assure une quadruple mission de service public :</p>
+        <ul>
+            <li><strong>Mission de soins</strong> : assurer l'accès de l'ensemble de la population aux soins de référence et d'urgence de qualité, fournis au meilleur coût ;</li>
+            <li><strong>Mission de formation</strong> : participer à la formation initiale et continue des professionnels de santé ;</li>
+            <li><strong>Mission de recherche</strong> : contribuer aux travaux visant à améliorer la performance du système de santé et à enrichir les connaissances de la communauté scientifique internationale ;</li>
+            <li><strong>Mission de santé publique</strong> : participer aux actions de santé publique en leur apportant l'appui scientifique et technique nécessaire.</li>
+        </ul>
+
+        <!-- LIMITES -->
+        <h1 id="limites">Limites naturelles et géographiques</h1>
+        <ul>
+            <li><strong>Au nord</strong> : zone de santé de Kabare, par la rivière Kazinzi</li>
+            <li><strong>Au sud</strong> : zone de santé de Mubumbano, par la rivière Nkombo</li>
+            <li><strong>À l'est</strong> : zone de santé de Nyangezi, à travers la plantation de Cangoma</li>
+            <li><strong>À l'ouest</strong> : zone de santé de Kaniola, par la rivière Shesha</li>
+        </ul>
+
+        <!-- HORAIRE -->
+        <h1 id="horaire">Horaire de travail</h1>
+        <p>Du lundi au samedi, le travail débute à 7h30 et prend fin à 16h00.</p>
+        <p>Pour les stagiaires, la garde commence à 7h30, avec une pause de 12h00 à 16h00, suivie de la garde proprement dite.</p>
+
+        <!-- ORGANISATION -->
+        <h1 id="organisation">Organisation structurelle</h1>
+        
+        <h2 id="org-direction">Organisation</h2>
+        <p>Le Comité de Direction traite les questions en rapport avec l'organisation interne de l'hôpital et se réunit une fois à la fin de chaque mois. Il est composé de cinq membres :</p>
+        <ol>
+            <li>Le Médecin Directeur (MD)</li>
+            <li>L'Administrateur Gestionnaire (AG)</li>
+            <li>Le Médecin Chef de Staff (MCS)</li>
+            <li>Le Directeur du Nursing (DN)</li>
+            <li>Le Pharmacien</li>
+        </ol>
+
+        <h2 id="services">Services organisés</h2>
+        <ul>
+            <li>Urgences</li>
+            <li>Médecine interne</li>
+            <li>Réanimation (unités de soins intensifs)</li>
+            <li>Chirurgie (bloc opératoire)</li>
+            <li>Gynéco-obstétrique</li>
+            <li>Kinésithérapie</li>
+            <li>Laboratoire</li>
+            <li>Ophtalmologie</li>
+            <li>Pédiatrie</li>
+            <li>Pharmacie</li>
+            <li>Néonatologie</li>
+            <li>Imagerie (radiographie, échographie, électrocardiogramme)</li>
+        </ul>
+
+        <h3>Services du laboratoire de l'HGR-FSKI Walungu</h3>
+        <ul>
+            <li>Service de prélèvement</li>
+            <li>Service d'hématologie</li>
+            <li>Service de parasitologie</li>
+            <li>Service de bactériologie</li>
+            <li>Service de biochimie</li>
+        </ul>
+
+        <!-- OBJECTIFS -->
+        <h1 id="objectifs">Analyse des objectifs</h1>
+        <p>Au cours de mon stage au bloc opératoire de l'Hôpital Général FSKI Walungu, je m'étais fixé comme priorité de consolider et d'enrichir mes connaissances théoriques tout en développant les compétences cliniques et techniques indispensables à l'exercice de la chirurgie.</p>
+        
+        <p>Ces objectifs s'organisaient autour de deux axes principaux :</p>
+        <ol>
+            <li><strong>Maîtriser les étapes clés de l'examen clinique</strong> d'un patient présentant une pathologie chirurgicale.</li>
+            <li><strong>Savoir mener de manière structurée et rigoureuse</strong> une démarche diagnostique complète face à une affection relevant de la chirurgie.</li>
+        </ol>
+        
+        <p>Tout au long de cette immersion, j'ai pu observer activement et participer aux consultations préopératoires, ce qui m'a permis d'affiner mon examen clinique, de participer à la décision thérapeutique et de contribuer à la planification opératoire. J'ai également bénéficié d'un apprentissage approfondi et pratique des principes de surveillance post-opératoire, immédiate et à distance.</p>
+        
+        <p>À ces deux axes initiaux se sont ajoutées deux dimensions complémentaires :</p>
+        <ol start="3">
+            <li><strong>Renforcer ma capacité à intégrer les données paracliniques</strong> (imagerie, biologie) dans le raisonnement diagnostique et la stratégie opératoire.</li>
+            <li><strong>Développer une meilleure compréhension de la coordination multidisciplinaire</strong> (chirurgiens, anesthésistes, infirmiers) et de son impact direct sur la sécurité et la qualité des soins prodigués.</li>
+        </ol>
+
+        <!-- CAS CLINIQUE -->
+        <h1 id="cas-clinique">Cas clinique de chirurgie</h1>
+        
+        <h2 id="patient">Présentation du patient</h2>
+        <p>Patient âgé de 22 ans, admis aux urgences pour une douleur intense de la cuisse droite associée à une impossibilité totale de mobilisation du membre inférieur droit.</p>
+
+        <h2 id="histoire">Histoire de la maladie</h2>
+        <p>Le début des symptômes remonterait à environ deux heures avant la présente consultation. Le patient, voulant traverser la route, aurait été percuté latéralement par une moto roulant à vive allure. Le choc a été violent, avec un impact direct sur la cuisse droite.</p>
+        
+        <p>À la suite de l'accident, le patient a présenté une douleur brutale, intense et immédiate de la cuisse droite, associée à une impotence fonctionnelle absolue du membre inférieur droit. Les passagers l'ont alors amené directement à l'Hôpital Général de Référence de Walungu pour une meilleure prise en charge.</p>
+
+        <h2 id="antecedents">Antécédents</h2>
+        
+        <h3>Antécédents médicaux</h3>
+        <ul>
+            <li>Calendrier vaccinal antitétanique non à jour</li>
+            <li>Non diabétique</li>
+            <li>Non hypertendu</li>
+            <li>Pas de fractures antérieures</li>
+            <li>Pas de notion d'allergie médicamenteuse</li>
+        </ul>
+
+        <h3>Antécédents chirurgicaux</h3>
+        <ul>
+            <li>Aucun antécédent d'intervention chirurgicale</li>
+        </ul>
+
+        <h3>Antécédents familiaux</h3>
+        <ul>
+            <li>Pas de notion de maladies héréditaires connues à ce jour</li>
+        </ul>
+
+        <h3>Habitudes de vie</h3>
+        <ul>
+            <li>Consommation d'alcool</li>
+            <li>Tabagisme depuis 2 ans</li>
+        </ul>
+
+        <h3>Compléments d'anamnèse</h3>
+        <ul>
+            <li>Pas de notion de perte de connaissance</li>
+            <li>Pas d'otorrhée ni de rhinorrhée</li>
+            <li>Absence de céphalées</li>
+            <li>Pas de troubles sensitifs</li>
+            <li>Aucun saignement extériorisé noté sur le lieu de l'accident</li>
+        </ul>
+
+        <h2 id="examen">Examen physique</h2>
+        
+        <h3>État général</h3>
+        <p>État général altéré avec faciès souffrant</p>
+
+        <h3>Signes vitaux</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Paramètre</th>
+                    <th>Valeur</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Température</td>
+                    <td>36,8 °C</td>
+                </tr>
+                <tr>
+                    <td>Tension artérielle</td>
+                    <td>110/70 mmHg</td>
+                </tr>
+                <tr>
+                    <td>Fréquence cardiaque</td>
+                    <td>105 battements/min</td>
+                </tr>
+                <tr>
+                    <td>Fréquence respiratoire</td>
+                    <td>22 cycles/min</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h3>Examen de la tête et du cou</h3>
+        <ul>
+            <li>Conjonctives palpébrales colorées</li>
+            <li>Conjonctives bulbaire anictériques</li>
+            <li>Bouche propre</li>
+            <li>Langue humide</li>
+            <li>Aires ganglionnaires cervicales superficielles libres</li>
+        </ul>
+
+        <h3>Examen thoracique</h3>
+        <ul>
+            <li><strong>Inspection</strong> : thorax symétrique, légèrement polypnéique</li>
+            <li><strong>Palpation</strong> : absence de douleur à la compression antéro-postérieure et latéro-latérale</li>
+        </ul>
+
+        <h3>Examen cardiovasculaire</h3>
+        <ul>
+            <li>Cœur légèrement tachycarde</li>
+            <li>Premier et deuxième bruits audibles, sans bruits surajoutés</li>
+            <li>Extrémités tièdes</li>
+            <li>Temps de recoloration capillaire inférieur à 3 secondes</li>
+        </ul>
+
+        <h3>Examen pulmonaire</h3>
+        <ul>
+            <li><strong>Palpation</strong> : bonne transmission des vibrations vocales</li>
+            <li><strong>Percussion</strong> : sonorité physiologique</li>
+            <li><strong>Auscultation</strong> : murmure vésiculaire pur avec bonne entrée d'air bilatérale</li>
+        </ul>
+
+        <h3>Examen abdominal</h3>
+        <ul>
+            <li><strong>Inspection</strong> : abdomen non distendu, sans signes d'épanchement</li>
+            <li><strong>Palpation</strong> : absence de sensibilité, foie et rate non palpables</li>
+            <li><strong>Percussion</strong> : matité physiologique au niveau de l'hypochondre droit</li>
+            <li><strong>Auscultation</strong> : péristaltisme présent</li>
+        </ul>
+
+        <h3>Examen loco-régional des membres inférieurs</h3>
+        <ul>
+            <li><strong>Inspection</strong> : déformation en crosse à concavité interne, attitude vicieuse et léger raccourcissement du membre inférieur droit</li>
+            <li><strong>Palpation</strong> : douleur vive au niveau de la diaphyse fémorale, chaleur locale</li>
+            <li><strong>Examen vasculo-nerveux</strong> :
+                <ul>
+                    <li>Pouls pédieux et tibial postérieur présents et symétriques</li>
+                    <li>Sensibilité conservée</li>
+                    <li>Motricité conservée (orteils mobiles)</li>
+                </ul>
+            </li>
+            <li><strong>Mobilité</strong> : impotence fonctionnelle totale, mobilisation active et passive impossible</li>
+        </ul>
+
+        <h3>Examen neurologique</h3>
+        <ul>
+            <li>Patient lucide et cohérent</li>
+            <li>Score de Glasgow : 15/15</li>
+        </ul>
+
+        <h2 id="diagnostic">Conclusion diagnostique</h2>
+        <p><strong>Traumatisme fermé du membre inférieur droit</strong> avec comme hypothèses diagnostiques :</p>
+        <ul>
+            <li><strong>H1</strong> : Fracture fermée du fémur droit</li>
+            <li><strong>H2</strong> : Luxation de la hanche</li>
+            <li><strong>H3</strong> : Contusion sévère de la cuisse</li>
+        </ul>
+
+        <h2 id="prise-en-charge">Prise en charge</h2>
+        
+        <h3>Conduite tenue aux urgences</h3>
+        <ul>
+            <li>Admission aux urgences</li>
+            <li><strong>Diclofénac</strong> : 75 mg, 2 fois par jour</li>
+            <li><strong>Tramadol</strong> : 100 mg, 2 fois par jour</li>
+            <li>Mise en place d'une attelle de traction (traction transitoire)</li>
+            <li>Surveillance des paramètres vitaux</li>
+        </ul>
+
+        <h3>Bilan paraclinique</h3>
+        <p><strong>Examen demandé</strong> : Radiographie du fémur droit de face et de profil, incluant la hanche et le genou</p>
+        <p><strong>Résultats</strong> : Fracture de la diaphyse fémorale droite avec déplacement des fragments</p>
+
+        <h3>Diagnostic final</h3>
+        <p><strong>Fracture diaphysaire fermée déplacée du fémur droit</strong> sur traumatisme violent chez un adulte jeune.</p>
+
+        <h3>Bilans préopératoires</h3>
+        <ul>
+            <li>Numération formule sanguine (NFS)</li>
+            <li>Vitesse de sédimentation (VS)</li>
+            <li>Protéine C-réactive (CRP)</li>
+            <li>Groupage sanguin</li>
+            <li>Bilan de coagulation (TP, TCA, INR)</li>
+            <li>Sérologies</li>
+            <li>Évaluation anesthésique</li>
+        </ul>
+
+        <h3>Prise en charge chirurgicale</h3>
+        <p><strong>Intervention</strong> : Enclouage centro-médullaire verrouillé du fémur droit par clou centromédullaire verrouillé proximal et distal, réalisé sous rachianesthésie.</p>
+
+        <h3>Prise en charge postopératoire</h3>
+        
+        <h4>Traitement médical (J0–J1)</h4>
+        <ul>
+            <li><strong>Antalgique</strong> : Paracétamol 500 mg, 2 fois par jour</li>
+            <li><strong>Antibioprophylaxie</strong></li>
+            <li><strong>Prévention thromboembolique</strong> par héparine de bas poids moléculaire</li>
+        </ul>
+
+        <h4>Rééducation (J2–J3)</h4>
+        <ul>
+            <li>Mobilisation passive dès le premier jour</li>
+            <li>Levée précoce avec béquilles</li>
+            <li>Appui interdit ou partiel selon l'évolution clinique</li>
+        </ul>
+
+        <h4>Surveillance</h4>
+        <p><strong>Biologique (J1–J3)</strong> : NFS et CRP</p>
+        <p><strong>Clinique (J3–J5)</strong> : surveillance de la fièvre, de la douleur et de la plaie opératoire (aspect, état du pansement, cicatrisation)</p>
+
+        <h4>Suivi</h4>
+        <ul>
+            <li><strong>Contrôle radiologique</strong> à partir de J7</li>
+            <li><strong>Sortie avec consignes</strong> :
+                <ul>
+                    <li>Poursuite de l'anticoagulation</li>
+                    <li>Respect des rendez-vous de contrôle</li>
+                    <li>Appui interdit ou partiel selon l'évolution</li>
+                </ul>
+            </li>
+        </ul>
+
+        <!-- CONCLUSION -->
+        <h1 id="conclusion">Conclusion</h1>
+        <p>Ce stage réalisé à l'Hôpital Général de Référence FSKI Walungu restera sans aucun doute l'une des expériences les plus déterminantes de mon parcours de formation en médecine. Il m'a offert l'opportunité unique de passer de la théorie à une pratique intensive, dans un environnement où chaque geste, chaque décision et chaque seconde comptent réellement pour la vie du patient.</p>
+        
+        <p>Sur le plan technique et cognitif, j'ai considérablement consolidé mes compétences, allant de l'examen clinique structuré à la conduite d'un raisonnement diagnostique complet, de la préparation préopératoire à la surveillance post-opératoire rigoureuse.</p>
+        
+        <p>Au-delà des aspects purement techniques, cette immersion m'a profondément marqué sur le plan humain et professionnel. J'ai mesuré la charge émotionnelle du bloc opératoire, l'exigence d'une communication fluide au sein de l'équipe pluridisciplinaire, ainsi que la nécessité de rester centré sur le patient dans sa globalité physique, psychologique et sociale.</p>
+        
+        <p>En définitive, ce stage a renforcé ma conviction que le chirurgien n'est pas seulement un technicien de l'opération, mais le garant d'un parcours de soins sécurisé, coordonné et humainement respectueux. Cette expérience a mûri mon identité professionnelle et a définitivement ancré mon engagement envers la chirurgie.</p>
+        
+        <p>Je quitte FSKI Walungu plus compétent, plus responsable et plus déterminé que jamais à poursuivre dans cette voie.</p>
+
+        <!-- ANNEXES -->
+        <h1 id="annexes">Annexes</h1>
+        
+        <h2 id="organigramme">Organigramme de l'Hôpital Général FSKI Walungu</h2>
+        <div class="figure">
+            <img src="organigramme.png" alt="Organigramme de l'Hôpital">
+            <figcaption>Figure 1 : Structure organisationnelle de l'Hôpital Général FSKI Walungu</figcaption>
+        </div>
+
+        <h2 id="circuit">Circuit du malade à l'Hôpital Général FSKI Walungu</h2>
+        <div class="figure">
+            <img src="circuit_malade.png" alt="Circuit du malade">
+            <figcaption>Figure 2 : Parcours du patient au sein de l'établissement</figcaption>
+        </div>
+
+        <hr>
+        <p style="text-align: center; margin-top: 50px;"><strong>FIN DU RAPPORT</strong></p>
+    </div>
+</body>
+</html>
